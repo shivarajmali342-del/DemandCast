@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="card">
+<h1>DemandCast</h1><p>Daily demand forecast demonstration</p>
+<h3>Recent sample sales</h3><table><tr><th>Date</th><th>Units sold</th></tr>{% for r in recent %}<tr><td>{{ r.date }}</td><td>{{ r.sales }}</td></tr>{% endfor %}</table>
+<form method="post"><label>Forecast days (1–30)</label><input name="horizon" type="number" min="1" max="30" value="{{ horizon }}"><button>Generate forecast</button></form>
+{% if forecast is not none %}<div class="result"><h2>Forecast</h2>{% if forecast %}<table><tr><th>Day ahead</th><th>Estimated units</th></tr>{% for r in forecast %}<tr><td>{{ r.day }}</td><td>{{ r.demand }}</td></tr>{% endfor %}</table>{% else %}<p>Please enter a number from 1 to 30.</p>{% endif %}</div>{% endif %}
+<p class="note">Uses a 14-day average baseline on generated sample data.</p>
+</main></body></html>
